@@ -3,66 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Toe-tally Unhinged</title>
+    <meta name="theme-color" content="#126b54" />
+    <title>Goblin Solitaire — Break Room Edition</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="game-shell">
       <header class="topbar">
-        <div>
-          <p class="eyebrow">You vs. a robot with opinions</p>
-          <h1>Toe-tally Unhinged</h1>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <div>
+            <p class="eyebrow">Goblin break room · productivity not included</p>
+            <h1>Goblin Solitaire</h1>
+          </div>
         </div>
-        <button class="icon-button" id="restartButton" type="button" aria-label="Restart game" title="Restart game">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.68M20 3v4.68h-4.68" />
-          </svg>
-        </button>
+        <div class="toolbar">
+          <div class="stat"><span>Time wasted</span><strong id="timer">00:00</strong></div>
+          <div class="stat"><span>Bad decisions</span><strong id="moveCount">0</strong></div>
+          <button class="tool-button" id="undoButton" type="button" aria-label="Undo move" title="Undo that questionable decision" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2" /></svg>
+          </button>
+          <button class="new-game-button" id="newGameButton" type="button">Cause a scene</button>
+        </div>
       </header>
 
-      <section class="scoreboard" aria-label="Scoreboard">
-        <div class="score active" id="playerXScore">
-          <span class="mark mark-x">X</span>
-          <div>
-            <span class="score-label">You</span>
-            <strong id="scoreX">0</strong>
+      <section class="table" aria-label="Klondike solitaire game">
+        <div class="top-row">
+          <div class="stock-waste">
+            <button class="slot stock-slot" id="stock" type="button" aria-label="Draw from stock"></button>
+            <div class="slot waste-slot" id="waste" aria-label="Waste pile"></div>
           </div>
+          <div class="foundations" id="foundations" aria-label="Foundation piles"></div>
         </div>
-        <div class="score" id="drawScore">
-          <span class="draw-icon">−</span>
-          <div>
-            <span class="score-label">Draws</span>
-            <strong id="scoreDraw">0</strong>
-          </div>
-        </div>
-        <div class="score" id="playerOScore">
-          <span class="mark mark-o">O</span>
-          <div>
-            <span class="score-label">AI</span>
-            <strong id="scoreO">0</strong>
-          </div>
-        </div>
+        <div class="tableau" id="tableau" aria-label="Tableau piles"></div>
+        <p class="instructions">Stack red on black, descend in rank, and send each suit home. The goblin calls this “team building.”</p>
       </section>
-
-      <section class="status" aria-live="polite">
-        <p id="statusText"><span class="status-mark">X</span> Your move, champion.</p>
-      </section>
-
-      <section class="board" id="board" aria-label="Tic tac toe board">
-        <button class="cell" type="button" data-index="0" aria-label="Top left"></button>
-        <button class="cell" type="button" data-index="1" aria-label="Top center"></button>
-        <button class="cell" type="button" data-index="2" aria-label="Top right"></button>
-        <button class="cell" type="button" data-index="3" aria-label="Middle left"></button>
-        <button class="cell" type="button" data-index="4" aria-label="Center"></button>
-        <button class="cell" type="button" data-index="5" aria-label="Middle right"></button>
-        <button class="cell" type="button" data-index="6" aria-label="Bottom left"></button>
-        <button class="cell" type="button" data-index="7" aria-label="Bottom center"></button>
-        <button class="cell" type="button" data-index="8" aria-label="Bottom right"></button>
-      </section>
-
-      <button class="new-round-button" id="newRoundButton" type="button">Another round (I dare you)</button>
+      <p class="game-message" id="gameMessage" aria-live="polite">The goblin shuffled. It claims the cards were like that already.</p>
     </main>
-
     <script src="script.js"></script>
   </body>
 </html>
