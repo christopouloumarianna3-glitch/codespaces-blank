@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toe-tally Unhinged</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">You vs. a robot with opinions</p>
+          <h1>Toe-tally Unhinged</h1>
+        </div>
+        <button class="icon-button" id="restartButton" type="button" aria-label="Restart game" title="Restart game">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.68M20 3v4.68h-4.68" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score active" id="playerXScore">
+          <span class="mark mark-x">X</span>
+          <div>
+            <span class="score-label">You</span>
+            <strong id="scoreX">0</strong>
+          </div>
+        </div>
+        <div class="score" id="drawScore">
+          <span class="draw-icon">−</span>
+          <div>
+            <span class="score-label">Draws</span>
+            <strong id="scoreDraw">0</strong>
+          </div>
+        </div>
+        <div class="score" id="playerOScore">
+          <span class="mark mark-o">O</span>
+          <div>
+            <span class="score-label">AI</span>
+            <strong id="scoreO">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <p id="statusText"><span class="status-mark">X</span> Your move, champion.</p>
+      </section>
+
+      <section class="board" id="board" aria-label="Tic tac toe board">
+        <button class="cell" type="button" data-index="0" aria-label="Top left"></button>
+        <button class="cell" type="button" data-index="1" aria-label="Top center"></button>
+        <button class="cell" type="button" data-index="2" aria-label="Top right"></button>
+        <button class="cell" type="button" data-index="3" aria-label="Middle left"></button>
+        <button class="cell" type="button" data-index="4" aria-label="Center"></button>
+        <button class="cell" type="button" data-index="5" aria-label="Middle right"></button>
+        <button class="cell" type="button" data-index="6" aria-label="Bottom left"></button>
+        <button class="cell" type="button" data-index="7" aria-label="Bottom center"></button>
+        <button class="cell" type="button" data-index="8" aria-label="Bottom right"></button>
+      </section>
+
+      <button class="new-round-button" id="newRoundButton" type="button">Another round (I dare you)</button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
